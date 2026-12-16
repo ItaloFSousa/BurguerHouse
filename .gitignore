@@ -30,3 +30,45 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent state
+.omx/
+.playwright-mcp/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+.dev.vars.*
+!.dev.vars.example
+*.key
+*.p12
+*.pfx
+*-private.pem
+private.pem
+*.private.pem
+
+# Temporary files and caches
+*.tmp
+*.temp
+*~
+/tmp/
+/temp/
+.cache/
+.vite/
+.vitest/
+.eslintcache
+.prettier-cache
+*.tsbuildinfo
+
+# Local test output and browser sessions
+/coverage/
+/.nyc_output/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.auth/
+/junit.xml
