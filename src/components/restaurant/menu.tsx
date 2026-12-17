@@ -43,9 +43,6 @@ export function Menu() {
               </button>
             ))}
           </div>
-          <span className="filter-count" role="status">
-            {filtered.length} produtos
-          </span>
         </div>
         <div className="product-grid" key={category}>
           {filtered.map((product) => (
@@ -56,8 +53,8 @@ export function Menu() {
                   alt={product.alt}
                   loading="lazy"
                   decoding="async"
-                  width="606"
-                  height="328"
+                  width="760"
+                  height="504"
                 />
                 {product.badge && <span className="product-badge">{product.badge}</span>}
               </div>

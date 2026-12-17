@@ -23,8 +23,8 @@ npm run build
 ## Conteúdo e publicação
 
 - Atualize o cardápio e as ofertas em `src/data/products.ts` e `src/data/promotions.ts`.
-- Configure WhatsApp, endereço, horários e redes em `src/config/restaurant.ts`. Os dados atuais de contato são demonstrativos. Preencha `embedUrl` após verificar o endereço e informe URLs de perfis oficiais.
-- As imagens em `public/images` incluem recortes das referências fornecidas e imagens ilustrativas geradas para a abertura, a cozinha e os itens sem foto adequada. As fontes locais têm licenças em `public/fonts`.
+- Configure o telefone, o endereço, os horários e as redes em `src/config/restaurant.ts`. O WhatsApp usa o mesmo número do telefone. O endereço é demonstrativo. Preencha `embedUrl` após verificar o endereço e informe URLs de perfis oficiais.
+- As imagens ilustrativas em `public/images` foram geradas para a abertura, a cozinha, o cardápio e as campanhas. As fontes locais têm licenças em `public/fonts`.
 - Após definir o domínio de publicação, configure uma URL absoluta para `og:image` na rota inicial, para compatibilidade com os serviços de compartilhamento.
 
 O projeto continua disponível no [editor Lovable](https://lovable.dev/projects/d2261151-33ac-4149-8bea-c9bf30655ba6).

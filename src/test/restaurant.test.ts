@@ -10,6 +10,11 @@ describe("Cardápio da Burguer House", () => {
     expect(new URL(whatsappLink()).searchParams.get("text")).toContain("Burguer House");
   });
 
+  it("encaminha pedidos ao número de contato divulgado", () => {
+    expect(restaurant.phone).toBe("(41) 98523-6482");
+    expect(new URL(whatsappLink()).pathname).toBe("/5541985236482");
+  });
+
   it("organiza os 18 produtos em cinco categorias", () => {
     expect(new Set(products.map(({ id }) => id)).size).toBe(18);
 

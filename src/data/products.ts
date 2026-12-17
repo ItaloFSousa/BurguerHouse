@@ -155,11 +155,11 @@ const items: Omit<Product, "image">[] = [
   },
   {
     id: "brownie",
-    name: "Brownie com Sorvete",
-    description: "Brownie quentinho com uma bola de sorvete.",
+    name: "Brownie",
+    description: "Brownie de chocolate com casquinha crocante e interior macio.",
     price: 17.9,
     category: "desserts",
-    alt: "Brownie de chocolate com uma bola de sorvete",
+    alt: "Brownie de chocolate em um prato de cerâmica",
   },
   {
     id: "churros",

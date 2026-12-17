@@ -1,4 +1,5 @@
 const address = "Rua das Flores, 250 — Centro";
+const phone = "(41) 98523-6482";
 
 const social: Record<"instagram" | "facebook", string | null> = {
   instagram: null,
@@ -14,10 +15,10 @@ const location: { url: string; embedUrl: string | null } = {
 export const restaurant = {
   name: "Burguer House",
   slogan: "Sabor que reúne.",
-  // Endereço, telefone e WhatsApp demonstrativos das referências.
+  // Endereço demonstrativo das referências.
   address,
-  phone: "(11) 99999-9999",
-  whatsapp: "5511999999999",
+  phone,
+  whatsapp: `55${phone.replace(/\D/g, "")}`,
   hours: [
     { days: "Segunda a quinta", time: "18h às 23h" },
     { days: "Sexta e sábado", time: "18h à 00h" },

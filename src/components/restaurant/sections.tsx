@@ -84,20 +84,32 @@ export function Offers() {
           Ofertas da <em>casa.</em>
         </h2>
         <div className="offer-grid">
-          {promotions.map(({ id, name, description, highlight, cta, image, alt, message }) => (
-            <article className={`offer offer-${id}`} key={id}>
-              <img src={image} alt={alt} width="606" height="328" loading="lazy" decoding="async" />
-              <div className="offer-copy">
-                <h3>{name}</h3>
-                <p>
-                  {description} <strong>{highlight}</strong>.
-                </p>
-                <OrderLink message={message} className="offer-link">
-                  {cta} <ArrowUpRight size={18} />
-                </OrderLink>
-              </div>
-            </article>
-          ))}
+          {promotions.map(
+            ({ id, name, description, highlight, cta, image, portraitImage, alt, message }) => (
+              <article className={`offer offer-${id}`} key={id}>
+                <picture>
+                  {portraitImage && <source media="(min-width: 761px)" srcSet={portraitImage} />}
+                  <img
+                    src={image}
+                    alt={alt}
+                    width="760"
+                    height="504"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <div className="offer-copy">
+                  <h3>{name}</h3>
+                  <p>
+                    {description} <strong>{highlight}</strong>.
+                  </p>
+                  <OrderLink message={message} className="offer-link">
+                    {cta} <ArrowUpRight size={18} />
+                  </OrderLink>
+                </div>
+              </article>
+            ),
+          )}
         </div>
       </div>
     </section>
@@ -112,8 +124,8 @@ export function About() {
           <img
             src="/images/kitchen.webp"
             alt="Hambúrguer artesanal sendo preparado na chapa com uma espátula"
-            width="512"
-            height="512"
+            width="1440"
+            height="960"
             loading="lazy"
             decoding="async"
           />
@@ -205,7 +217,7 @@ export function Contact() {
               </div>
             )}
             <div className="location-line">
-              {!location.embedUrl && <small>Endereço e telefone demonstrativos.</small>}
+              {!location.embedUrl && <small>Endereço demonstrativo.</small>}
               <a href={location.url} target="_blank" rel="noopener noreferrer">
                 Consultar localização <ArrowUpRight size={17} />
               </a>
