@@ -1,23 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Header, Footer, OrderLink, WhatsAppIcon } from "@/components/restaurant/layout";
+import {
+  About,
+  Contact,
+  Hero,
+  Highlights,
+  Offers,
+  OrderBanner,
+} from "@/components/restaurant/sections";
+import { Menu } from "@/components/restaurant/menu";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [{ property: "og:image", content: "/images/hero.webp" }],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <a className="skip-link" href="#conteudo">
+        Ir para o conteúdo
+      </a>
+      <div className="announcement">
+        <OrderLink>
+          Feito na hora. <strong>Peça direto pelo WhatsApp.</strong>
+        </OrderLink>
+      </div>
+      <Header />
+      <main id="conteudo" tabIndex={-1}>
+        <Hero />
+        <Highlights />
+        <Menu />
+        <Offers />
+        <About />
+        <Contact />
+        <OrderBanner />
+      </main>
+      <Footer />
+      <OrderLink className="floating-order" aria-label="Pedir pelo WhatsApp">
+        <WhatsAppIcon size={25} />
+      </OrderLink>
+    </>
   );
 }

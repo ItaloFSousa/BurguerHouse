@@ -33,6 +33,7 @@ dist-ssr
 
 # Local agent state
 .omx/
+.taste/
 .playwright-mcp/
 
 # Local environment and credentials

@@ -11,7 +11,14 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import restaurantCss from "../restaurant.css?url";
+import { restaurant } from "../config/restaurant";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
+const title = `${restaurant.name} | Hambúrgueres Artesanais`;
+const description = `Conheça o cardápio da ${restaurant.name}. Hambúrgueres artesanais, combos, porções e sobremesas preparados na hora. Faça seu pedido pelo WhatsApp.`;
+const restoreTheme =
+  'try{if(localStorage.getItem("burger-house-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}';
 
 function NotFoundComponent() {
   return (
@@ -75,27 +82,32 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:site_name", content: restaurant.name },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: restaurantCss },
+      { rel: "icon", href: "/burger.svg", type: "image/svg+xml" },
+      {
+        rel: "preload",
+        href: "/fonts/bricolage.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -106,8 +118,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
         <HeadContent />
       </head>
       <body>

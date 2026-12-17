@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+
+import { restaurant } from "@/config/restaurant";
+import { categories, products } from "@/data/products";
+import { promotions } from "@/data/promotions";
+import { formatPrice, productMessage, whatsappLink } from "@/utils/whatsapp";
+
+describe("Cardápio da Burguer House", () => {
+  it("usa o nome da marca na mensagem inicial do WhatsApp", () => {
+    expect(new URL(whatsappLink()).searchParams.get("text")).toContain("Burguer House");
+  });
+
+  it("organiza os 18 produtos em cinco categorias", () => {
+    expect(new Set(products.map(({ id }) => id)).size).toBe(18);
+
+    const counts = categories
+      .filter(({ id }) => id !== "all")
+      .map(({ id }) => products.filter(({ category }) => category === id).length);
+
+    expect(counts).toEqual([6, 3, 3, 3, 3]);
+  });
+
+  it("inclui o nome e o preço de cada produto na mensagem de pedido", () => {
+    for (const product of products) {
+      const url = new URL(whatsappLink(productMessage(product)));
+      expect(url.origin).toBe("https://wa.me");
+      expect(url.pathname).toBe(`/${restaurant.whatsapp}`);
+      expect(url.searchParams.get("text")).toContain(product.name);
+      expect(url.searchParams.get("text")).toContain(formatPrice(product.price));
+    }
+
+    expect(formatPrice(24.9)).toBe("R$ 24,90");
+  });
+
+  it("preserva a mensagem específica de cada promoção", () => {
+    const messages = promotions.map(({ message }) => {
+      const url = new URL(whatsappLink(message));
+      return url.searchParams.get("text");
+    });
+
+    expect(messages).toEqual(promotions.map(({ message }) => message));
+    expect(new Set(messages).size).toBe(3);
+  });
+});

@@ -1,24 +1,30 @@
-# Oi Welcome Hub
+# Burguer House
 
-Oi
+Site de página única com cardápio, promoções e pedidos encaminhados ao WhatsApp. O catálogo usa dados estáticos e a preferência de tema fica no navegador.
 
-This project was built with [Lovable](https://lovable.dev).
+## Desenvolvimento
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d2261151-33ac-4149-8bea-c9bf30655ba6).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+O repositório usa Bun para instalar as dependências do arquivo de lock.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
+
+Com npm, use `npm install --no-package-lock` e `npm run dev`. As verificações do projeto são:
+
+```sh
+npm test
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Conteúdo e publicação
+
+- Atualize o cardápio e as ofertas em `src/data/products.ts` e `src/data/promotions.ts`.
+- Configure WhatsApp, endereço, horários e redes em `src/config/restaurant.ts`. Os dados atuais de contato são demonstrativos. Preencha `embedUrl` após verificar o endereço e informe URLs de perfis oficiais.
+- As imagens em `public/images` incluem recortes das referências fornecidas e imagens ilustrativas geradas para a abertura, a cozinha e os itens sem foto adequada. As fontes locais têm licenças em `public/fonts`.
+- Após definir o domínio de publicação, configure uma URL absoluta para `og:image` na rota inicial, para compatibilidade com os serviços de compartilhamento.
+
+O projeto continua disponível no [editor Lovable](https://lovable.dev/projects/d2261151-33ac-4149-8bea-c9bf30655ba6).
