@@ -55,4 +55,4 @@ npm run build
 
 Se adaptar o projeto para uma hamburgueria real, confirme os dados de contato e o endereço antes de configurar o mapa incorporado e os links para perfis oficiais. Depois de definir o domínio, use uma URL absoluta em `og:image` na [rota inicial](src/routes/index.tsx) para a prévia de compartilhamento.
 
-As licenças das fontes ficam em [`public/fonts/`](public/fonts/). O projeto também está disponível no [editor Lovable](https://lovable.dev/projects/d2261151-33ac-4149-8bea-c9bf30655ba6).
+As licenças das fontes ficam em [`public/fonts/`](public/fonts/).
