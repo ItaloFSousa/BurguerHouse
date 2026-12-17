@@ -22,7 +22,7 @@ npm run build
 
 ## Conteúdo e publicação
 
-- Atualize o cardápio e as ofertas em `src/data/products.ts` e `src/data/promotions.ts`.
+- Atualize o cardápio e as ofertas em `src/data/products.ts` e `src/data/promotions.ts`. A Terça do Burguer aparece apenas às terças, no horário de São Paulo.
 - Configure o telefone, o endereço, os horários e as redes em `src/config/restaurant.ts`. O WhatsApp usa o mesmo número do telefone. O endereço é demonstrativo. Preencha `embedUrl` após verificar o endereço e informe URLs de perfis oficiais.
 - As imagens ilustrativas em `public/images` foram geradas para a abertura, a cozinha, o cardápio e as campanhas. As fontes locais têm licenças em `public/fonts`.
 - Após definir o domínio de publicação, configure uma URL absoluta para `og:image` na rota inicial, para compatibilidade com os serviços de compartilhamento.

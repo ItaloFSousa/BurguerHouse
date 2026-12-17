@@ -9,15 +9,19 @@ import {
   OrderBanner,
 } from "@/components/restaurant/sections";
 import { Menu } from "@/components/restaurant/menu";
+import { isTuesday } from "@/data/promotions";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  loader: () => ({ showTuesdayOffer: isTuesday() }),
   head: () => ({
     meta: [{ property: "og:image", content: "/images/hero.webp" }],
   }),
 });
 
 function Index() {
+  const { showTuesdayOffer } = Route.useLoaderData();
+
   return (
     <>
       <a className="skip-link" href="#conteudo">
@@ -33,7 +37,7 @@ function Index() {
         <Hero />
         <Highlights />
         <Menu />
-        <Offers />
+        <Offers showTuesdayInitially={showTuesdayOffer} />
         <About />
         <Contact />
         <OrderBanner />

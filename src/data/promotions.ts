@@ -1,13 +1,22 @@
+const restaurantWeekday = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Sao_Paulo",
+  weekday: "short",
+});
+
+export function isTuesday(date = new Date()) {
+  return restaurantWeekday.format(date) === "Tue";
+}
+
 export const promotions = [
   {
     id: "terca",
-    name: "Terça do Burger",
+    name: "Terça do Burguer",
     description: "Qualquer hambúrguer clássico por apenas",
     highlight: "R$ 19,90",
     cta: "Aproveitar oferta",
     image: "/images/promo-classic.webp",
     alt: "Hambúrguer clássico com queijo, alface e tomate",
-    message: "Olá! Gostaria de aproveitar a Terça do Burger e pedir um clássico por R$ 19,90.",
+    message: "Olá! Gostaria de aproveitar a Terça do Burguer e pedir um clássico por R$ 19,90.",
   },
   {
     id: "combo",

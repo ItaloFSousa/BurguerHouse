@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { restaurant } from "@/config/restaurant";
 import { categories, products } from "@/data/products";
-import { promotions } from "@/data/promotions";
+import { isTuesday, promotions } from "@/data/promotions";
 import { formatPrice, productMessage, whatsappLink } from "@/utils/whatsapp";
 
 describe("Cardápio da Burguer House", () => {
@@ -45,5 +45,16 @@ describe("Cardápio da Burguer House", () => {
 
     expect(messages).toEqual(promotions.map(({ message }) => message));
     expect(new Set(messages).size).toBe(3);
+  });
+});
+
+describe("Promoção de terça-feira", () => {
+  it.each([
+    ["2026-12-22T02:59:59.999Z", false],
+    ["2026-12-22T03:00:00.000Z", true],
+    ["2026-12-23T02:59:59.999Z", true],
+    ["2026-12-23T03:00:00.000Z", false],
+  ])("segue o dia em São Paulo no instante %s", (instant, expected) => {
+    expect(isTuesday(new Date(instant))).toBe(expected);
   });
 });

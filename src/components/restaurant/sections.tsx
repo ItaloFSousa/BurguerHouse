@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight, Clock3, Flame, Leaf, MapPin, Phone, Truck } from "lucide-react";
+import { useEffect, useState } from "react";
 import { restaurant } from "@/config/restaurant";
-import { promotions } from "@/data/promotions";
+import { isTuesday, promotions } from "@/data/promotions";
 import { BurgerMark, OrderLink, WhatsAppIcon } from "./layout";
 
 export function Hero() {
@@ -70,7 +71,34 @@ export function Highlights() {
   );
 }
 
-export function Offers() {
+export function Offers({ showTuesdayInitially }: { showTuesdayInitially: boolean }) {
+  const [showTuesday, setShowTuesday] = useState(showTuesdayInitially);
+
+  useEffect(() => {
+    let timer: number;
+
+    function syncOffers() {
+      window.clearTimeout(timer);
+      const now = new Date();
+      setShowTuesday(isTuesday(now));
+      // A virada do dia cai no início de um minuto.
+      timer = window.setTimeout(syncOffers, 60_000 - (now.getTime() % 60_000));
+    }
+
+    syncOffers();
+    window.addEventListener("focus", syncOffers);
+    document.addEventListener("visibilitychange", syncOffers);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", syncOffers);
+      document.removeEventListener("visibilitychange", syncOffers);
+    };
+  }, []);
+
+  const visiblePromotions = showTuesday
+    ? promotions
+    : promotions.filter(({ id }) => id !== "terca");
+
   return (
     <section
       className="offers section-space"
@@ -83,12 +111,14 @@ export function Offers() {
         <h2 id="offers-title">
           Ofertas da <em>casa.</em>
         </h2>
-        <div className="offer-grid">
-          {promotions.map(
+        <div className={showTuesday ? "offer-grid" : "offer-grid offer-grid--standard"}>
+          {visiblePromotions.map(
             ({ id, name, description, highlight, cta, image, portraitImage, alt, message }) => (
               <article className={`offer offer-${id}`} key={id}>
                 <picture>
-                  {portraitImage && <source media="(min-width: 761px)" srcSet={portraitImage} />}
+                  {showTuesday && portraitImage && (
+                    <source media="(min-width: 761px)" srcSet={portraitImage} />
+                  )}
                   <img
                     src={image}
                     alt={alt}
