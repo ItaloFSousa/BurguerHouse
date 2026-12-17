@@ -44,9 +44,9 @@ export function OrderLink({
   return <a {...props} href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" />;
 }
 
-function Brand() {
+function Brand({ onClick }: Pick<ComponentPropsWithoutRef<"a">, "onClick">) {
   return (
-    <a className="brand" href="#inicio">
+    <a className="brand" href="#inicio" onClick={onClick}>
       <span className="brand-mark">
         <BurgerMark size={30} />
       </span>
@@ -64,6 +64,7 @@ export function Header() {
   const [active, setActive] = useState("inicio");
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const firstNavLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     setDark(document.documentElement.dataset["theme"] === "dark");
@@ -92,6 +93,8 @@ export function Header() {
 
   useEffect(() => {
     if (!open) return;
+    firstNavLink.current?.focus({ preventScroll: true });
+
     const dismiss = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
@@ -115,6 +118,11 @@ export function Header() {
     };
   }, [open]);
 
+  function selectSection(id: string) {
+    if (open) document.getElementById(id)?.focus({ preventScroll: true });
+    setOpen(false);
+  }
+
   function changeTheme() {
     const next = dark ? "light" : "dark";
     document.documentElement.dataset["theme"] = next;
@@ -127,23 +135,27 @@ export function Header() {
   }
 
   return (
-    <header ref={header} className="site-header">
+    <header
+      ref={header}
+      className="site-header"
+      onBlur={(event) => {
+        if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
       <div className="wrap header-inner">
-        <Brand />
+        <Brand onClick={() => selectSection("inicio")} />
         <nav
           aria-label="Navegação principal"
           id="main-navigation"
           className={`main-nav${open ? " is-open" : ""}`}
         >
-          {navigation.map(({ id, label }) => (
+          {navigation.map(({ id, label }, index) => (
             <a
               key={id}
+              ref={index === 0 ? firstNavLink : undefined}
               href={`#${id}`}
               aria-current={active === id ? "location" : undefined}
-              onClick={() => {
-                if (open) document.getElementById(id)?.focus({ preventScroll: true });
-                setOpen(false);
-              }}
+              onClick={() => selectSection(id)}
             >
               {label}
             </a>

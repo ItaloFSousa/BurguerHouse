@@ -845,7 +845,9 @@ ul {
 .order-banner p {
   margin-top: 10px;
 }
-.order-banner a:focus-visible,
+.order-banner a:focus-visible {
+  outline-color: var(--forest);
+}
 .site-footer a:focus-visible,
 .offers a:focus-visible,
 .announcement a:focus-visible {
@@ -984,8 +986,7 @@ ul {
     pointer-events: none;
     transition:
       opacity var(--speed),
-      transform var(--speed),
-      visibility var(--speed);
+      transform var(--speed);
     max-height: calc(100dvh - var(--header-size) - 38px);
     overflow: auto;
   }

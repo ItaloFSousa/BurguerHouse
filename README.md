@@ -1,17 +1,41 @@
 # Burguer House
 
-Site de página única com cardápio, promoções e pedidos encaminhados ao WhatsApp. O catálogo usa dados estáticos e a preferência de tema fica no navegador.
+Site de página única para uma hamburgueria, com cardápio por categoria, promoções e botões que abrem uma conversa no WhatsApp com uma mensagem de pedido preenchida.
 
-## Desenvolvimento
+> **Este é apenas um site demonstrativo.** O endereço e o telefone são exemplos. O site não processa pedidos nem pagamentos.
 
-O repositório usa Bun para instalar as dependências do arquivo de lock.
+![Imagem de abertura do site Burguer House, com um hambúrguer em destaque](public/images/hero.webp)
+
+## Funcionalidades
+
+- Cardápio com filtros por categoria, fotos, descrições e preços em reais.
+- Promoções da casa, incluindo a Terça do Burguer, exibida às terças-feiras no fuso de São Paulo.
+- Links de WhatsApp com mensagens que incluem o nome e o preço do item selecionado no cardápio.
+- Layout responsivo e alternância entre temas claro e escuro, com a preferência salva no navegador.
+
+## Tecnologias
+
+React, TypeScript, TanStack Start, Vite e Tailwind CSS. Os testes usam Vitest.
+
+## Como executar localmente
+
+Clone o repositório e entre na pasta do projeto.
+
+```sh
+git clone https://github.com/ItaloFSousa/BurguerHouse.git
+cd BurguerHouse
+```
+
+Com Node.js 22.12 ou superior e Bun instalados, use o arquivo de lock do projeto para instalar as dependências.
 
 ```sh
 bun install --frozen-lockfile
 bun run dev
 ```
 
-Com npm, use `npm install --no-package-lock` e `npm run dev`. As verificações do projeto são:
+Se você usa npm, execute `npm install --no-package-lock` e `npm run dev`. Abra no navegador o endereço exibido no terminal.
+
+### Verificações
 
 ```sh
 npm test
@@ -20,11 +44,15 @@ npx tsc --noEmit
 npm run build
 ```
 
-## Conteúdo e publicação
+## Como personalizar
 
-- Atualize o cardápio e as ofertas em `src/data/products.ts` e `src/data/promotions.ts`. A Terça do Burguer aparece apenas às terças, no horário de São Paulo.
-- Configure o telefone, o endereço, os horários e as redes em `src/config/restaurant.ts`. O WhatsApp usa o mesmo número do telefone. O endereço é demonstrativo. Preencha `embedUrl` após verificar o endereço e informe URLs de perfis oficiais.
-- As imagens ilustrativas em `public/images` foram geradas para a abertura, a cozinha, o cardápio e as campanhas. As fontes locais têm licenças em `public/fonts`.
-- Após definir o domínio de publicação, configure uma URL absoluta para `og:image` na rota inicial, para compatibilidade com os serviços de compartilhamento.
+| Arquivo ou pasta                                       | O que editar                                                                                             |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| [`src/data/products.ts`](src/data/products.ts)         | Categorias, produtos e preços do cardápio.                                                               |
+| [`src/data/promotions.ts`](src/data/promotions.ts)     | Ofertas e regra de exibição da Terça do Burguer.                                                         |
+| [`src/config/restaurant.ts`](src/config/restaurant.ts) | Telefone, endereço, horários, mapa e redes sociais. O número do WhatsApp deriva do telefone configurado. |
+| [`public/images/`](public/images/)                     | Imagens ilustrativas geradas para a abertura, a cozinha, o cardápio e as campanhas.                      |
 
-O projeto continua disponível no [editor Lovable](https://lovable.dev/projects/d2261151-33ac-4149-8bea-c9bf30655ba6).
+Se adaptar o projeto para uma hamburgueria real, confirme os dados de contato e o endereço antes de configurar o mapa incorporado e os links para perfis oficiais. Depois de definir o domínio, use uma URL absoluta em `og:image` na [rota inicial](src/routes/index.tsx) para a prévia de compartilhamento.
+
+As licenças das fontes ficam em [`public/fonts/`](public/fonts/). O projeto também está disponível no [editor Lovable](https://lovable.dev/projects/d2261151-33ac-4149-8bea-c9bf30655ba6).
