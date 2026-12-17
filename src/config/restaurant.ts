@@ -1,5 +1,5 @@
 const address = "Rua das Flores, 250 — Centro";
-const phone = "(41) 98523-6482";
+const phone = "(41) 90000-0000";
 
 const social: Record<"instagram" | "facebook", string | null> = {
   instagram: null,
